@@ -1,0 +1,310 @@
+.onboarding-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: var(--spacing-2xl) var(--spacing-lg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.onboarding-header {
+  text-align: center;
+  margin-bottom: var(--spacing-2xl);
+  
+  h1 {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--spacing-md);
+  }
+  
+  p {
+    font-size: var(--font-size-lg);
+    color: var(--text-secondary);
+  }
+}
+
+.user-type-selection {
+  h2 {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+  }
+}
+
+.type-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-xl);
+  margin-bottom: var(--spacing-2xl);
+}
+
+.type-card {
+  background: var(--surface-color);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-2xl);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-color);
+    
+    &::before {
+      transform: scaleX(1);
+    }
+  }
+  
+  &.selected {
+    border-color: var(--primary-color);
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(245, 158, 11, 0.05));
+    
+    &::before {
+      transform: scaleX(1);
+    }
+  }
+  
+  .type-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto var(--spacing-lg);
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+  }
+  
+  h3 {
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+  }
+  
+  p {
+    margin-bottom: var(--spacing-lg);
+    color: var(--text-secondary);
+  }
+  
+  ul {
+    list-style: none;
+    text-align: left;
+    
+    li {
+      padding: var(--spacing-xs) 0;
+      color: var(--text-secondary);
+      position: relative;
+      padding-left: var(--spacing-lg);
+      
+      &::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: var(--success-color);
+        font-weight: bold;
+      }
+    }
+  }
+}
+
+.progress-container {
+  margin-bottom: var(--spacing-xl);
+  
+  .progress-bar {
+    width: 100%;
+    height: 8px;
+    background-color: var(--border-color);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    margin-bottom: var(--spacing-sm);
+    
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+      border-radius: var(--radius-sm);
+      transition: width 0.3s ease;
+    }
+  }
+  
+  .progress-text {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    text-align: center;
+    display: block;
+  }
+}
+
+.question-container {
+  .question-card {
+    background: var(--surface-color);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-2xl);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-color);
+    
+    h2 {
+      margin-bottom: var(--spacing-xl);
+      color: var(--text-primary);
+      font-size: var(--font-size-2xl);
+    }
+  }
+}
+
+.question-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--spacing-xl);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--border-color);
+}
+
+.multiselect-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-md);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  
+  &:hover {
+    background-color: var(--border-light);
+    border-color: var(--primary-color);
+  }
+  
+  input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    
+    &:checked + .checkmark {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+      
+      &::after {
+        display: block;
+      }
+    }
+  }
+  
+  .checkmark {
+    height: 20px;
+    width: 20px;
+    background-color: var(--surface-color);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    margin-right: var(--spacing-md);
+    position: relative;
+    transition: all 0.2s ease;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      display: none;
+      left: 6px;
+      top: 2px;
+      width: 5px;
+      height: 10px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .onboarding-container {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+  
+  .type-cards {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+  }
+  
+  .type-card {
+    padding: var(--spacing-xl);
+    
+    .type-icon {
+      width: 60px;
+      height: 60px;
+      
+      svg {
+        width: 32px;
+        height: 32px;
+      }
+    }
+  }
+  
+  .question-card {
+    padding: var(--spacing-xl);
+  }
+  
+  .question-actions {
+    flex-direction: column;
+    gap: var(--spacing-md);
+    
+    .btn {
+      width: 100%;
+    }
+  }
+  
+  .multiselect-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Animation for card entrance
+.type-card {
+  animation: slideInUp 0.6s ease-out;
+  
+  &:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Loading state for buttons
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
