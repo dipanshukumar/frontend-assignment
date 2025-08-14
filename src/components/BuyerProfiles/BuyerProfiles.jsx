@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { 
   Search, 
-  Filter, 
   MapPin, 
   Building2, 
   Users, 
@@ -10,9 +9,7 @@ import {
   CheckCircle, 
   XCircle,
   Eye,
-  Star,
   TrendingUp,
-  Calendar,
   Target
 } from 'lucide-react';
 import './BuyerProfiles.scss';

@@ -9,7 +9,6 @@ import {
   User, 
   LogOut,
   Building2,
-  Users,
   TrendingUp,
   FileText
 } from 'lucide-react';

@@ -5,11 +5,8 @@ import {
   Upload, 
   CheckCircle, 
   Clock, 
-  AlertCircle, 
   TrendingUp,
   DollarSign,
-  Users,
-  Building2,
   MessageSquare,
   Calendar,
   Target,
@@ -17,10 +14,7 @@ import {
   Sparkles,
   Download,
   Eye,
-  Edit,
   Send,
-  ArrowRight,
-  ArrowLeft,
   Zap
 } from 'lucide-react';
 import './AcquisitionProcess.scss';

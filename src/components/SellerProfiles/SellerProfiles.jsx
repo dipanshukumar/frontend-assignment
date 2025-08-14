@@ -5,7 +5,6 @@ import {
   Building2, 
   Users, 
   DollarSign, 
-  Clock, 
   CheckCircle, 
   XCircle,
   Eye,
